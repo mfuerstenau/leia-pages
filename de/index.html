@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>leia — Lucene-Indexe nur lesend untersuchen</title>
+  <meta name="description" content="leia untersucht Lucene-Indexe nur lesend, im Terminal und auf dem Desktop: TUI, GUI, Kommandozeile und MCP-Server, für Indexe von Lucene 2.1 bis 10.">
+  <meta name="theme-color" content="#2e3440">
+  <link rel="canonical" href="https://mfuerstenau.github.io/leia-pages/de/">
+  <link rel="alternate" hreflang="en" href="https://mfuerstenau.github.io/leia-pages/">
+  <link rel="alternate" hreflang="de" href="https://mfuerstenau.github.io/leia-pages/de/">
+  <link rel="alternate" hreflang="x-default" href="https://mfuerstenau.github.io/leia-pages/">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../lang.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">l</span>leia</a>
+      <nav class="nav" aria-label="Abschnitte">
+        <a href="#modes">Zugänge</a>
+        <a href="#features">Funktionen</a>
+        <a href="#themes">Farbschemata</a>
+        <a href="#lucene">Lucene-Versionen</a>
+        <a href="#languages">Sprachen</a>
+        <a href="#start">Loslegen</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Sprache">
+        <a href="../" data-lang="en" hreflang="en" lang="en">EN</a>
+        <a href="./" data-lang="de" hreflang="de" lang="de" aria-current="page">DE</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow" lang="en">Luke Evolved Index Analysis</p>
+        <h1>Lucene-Indexe <span class="accent">nur lesend untersuchen</span><br>im Terminal und auf dem Desktop</h1>
+        <p class="lead">leia öffnet jeden Lucene-Index von 2.1 bis 10 und zeigt alles darin: Felder, Terms, Dokumente, Commits, Queries und Analyzer. Eine Alternative zu Luke, dem Werkzeug, das Lucene mitbringt.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/mfuerstenau/leia/releases/latest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>
+            Neueste Version herunterladen
+          </a>
+          <a class="btn" href="https://github.com/mfuerstenau/leia">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <ul class="facts" aria-label="Auf einen Blick">
+          <li>Lucene 2.1 – 10</li>
+          <li>Java 25</li>
+          <li>Linux &amp; Windows</li>
+          <li>Apache License 2.0</li>
+        </ul>
+        <figure class="shot">
+          <img src="../img/gui-nord-aurora.webp" width="1280" height="800" alt="leia-gui mit der Übersicht eines Demo-Index im Farbschema Nord Aurora: Anzahl der Dokumente, Segmente und Terms sowie die Felder mit Postings, DocValues und Top-Terms">
+          <figcaption>leia-gui, die Desktop-GUI, im Farbschema Nord Aurora</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section id="highlights" aria-labelledby="h-highlights">
+      <div class="wrap">
+        <p class="eyebrow">Warum leia</p>
+        <h2 id="h-highlights">Zum Ansehen, nie zum Anfassen</h2>
+        <p class="lead">Auch auf einen Produktionsindex ohne Bedenken anwendbar.</p>
+        <div class="grid grid-5">
+          <div class="card">
+            <h3>Nur lesend</h3>
+            <p>Öffnet nie einen <code>IndexWriter</code>, nimmt nie den Write-Lock, ändert keine Datei im Indexverzeichnis. Sicher auch auf einem Index im laufenden Betrieb.</p>
+          </div>
+          <div class="card">
+            <h3>Lucene 2.1 bis 10</h3>
+            <p>Jeden Index liest das Lucene, das ihn lesen kann: die offiziellen Jars, jedes in einem eigenen Classloader.</p>
+          </div>
+          <div class="card">
+            <h3>Terminal und Desktop</h3>
+            <p>Der TUI genügt eine ssh-Sitzung auf dem Rechner des Index. Die GUI zeigt dieselben Ansichten im Fenster und kann leia per ssh auf einem anderen Rechner starten.</p>
+          </div>
+          <div class="card">
+            <h3>MCP-Server</h3>
+            <p>Mit <code>--mcp</code> stellt leia einen Index einem Coding-Agenten wie Claude Code bereit, nur lesend.</p>
+          </div>
+          <div class="card">
+            <h3>Deutsch und Englisch</h3>
+            <p>Im Terminal und in der GUI, oder in einer eigenen Sprache.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zugänge -->
+    <section id="modes" aria-labelledby="h-modes">
+      <div class="wrap">
+        <p class="eyebrow">Zugänge</p>
+        <h2 id="h-modes">TUI, GUI, CLI und MCP</h2>
+        <p class="lead">Ein Backend, vier Zugänge. Alle lesen dieselben Indexe mit denselben Lucene-Runtimes.</p>
+        <div class="grid grid-2">
+          <article class="card">
+            <div class="mode-head">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></span>
+              <h3>TUI</h3>
+              <span class="tag">leia</span>
+            </div>
+            <p>Eine Vollbild-Oberfläche im Terminal, ganz mit der Tastatur bedient. Sie braucht nur ein Terminal und läuft daher auch per ssh direkt auf dem Rechner des Index. <kbd>?</kbd> zeigt jede Taste der aktuellen Ansicht.</p>
+            <pre><code><span class="prompt">$ </span>leia /var/lib/solr/products/data/index</code></pre>
+            <figure class="shot">
+              <img src="../img/tui-overview.webp" width="1920" height="1200" loading="lazy" alt="Die Übersicht der leia-TUI im Farbschema Nord: Commit, Segmente und Dokumente des Index sowie eine Tabelle seiner 36 Felder">
+              <figcaption>Die Übersicht der TUI, Farbschema Nord</figcaption>
+            </figure>
+          </article>
+
+          <article class="card">
+            <div class="mode-head">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span>
+              <h3>GUI</h3>
+              <span class="tag">leia-gui</span>
+            </div>
+            <p>leia im Fenster, in Rust mit egui geschrieben, mit jeder Ansicht der TUI. <kbd>Strg</kbd> gedrückt halten zeigt die Tastenkürzel. Die Palette-Schaltfläche wählt Farbschema, Zoom, reduzierte Bewegung und Sprache.</p>
+            <p><strong>Remote:</strong> Die GUI kann leia über das ssh des Systems auf dem Rechner mit dem Index starten. Dieser braucht leia und Java, aber keinen Desktop.</p>
+            <pre><code><span class="prompt">$ </span>leia-gui --remote ana@index-host --remote-leia '~/leia/leia'</code></pre>
+            <figure class="shot">
+              <img src="../img/gui-acronym.webp" width="1280" height="800" loading="lazy" alt="Die Übersicht von leia-gui im Farbschema Acronym: dunkelblaue Seitenleiste, weißer Inhalt, blaue und limettengrüne Akzente">
+              <figcaption>leia-gui, Farbschema Acronym</figcaption>
+            </figure>
+          </article>
+
+          <article class="card">
+            <div class="mode-head">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6m8 14h8"/></svg></span>
+              <h3>CLI</h3>
+              <span class="tag">leia --convert</span>
+            </div>
+            <p>Manches braucht keine Oberfläche. Eine Kopie eines Index in einem neueren Lucene schreiben, in einem Durchgang von Lucene 2.4 bis 10, ohne erneute Analyse. Der Index selbst wird nie beschrieben.</p>
+            <pre><code><span class="prompt">$ </span>leia --convert /data/products-lucene10 --to lucene10 /data/products</code></pre>
+            <p>Die Lucene-Runtimes ohne Rückfrage installieren, oder eine Vorlage für eine eigene Sprache schreiben:</p>
+            <pre><code><span class="prompt">$ </span>leia --download-runtimes --runtime lucene10 --runtime lucene9
+<span class="prompt">$ </span>leia --write-language es</code></pre>
+          </article>
+
+          <article class="card">
+            <div class="mode-head">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6m6-6v6M6 8h12v4a6 6 0 0 1-12 0V8Zm6 10v4"/></svg></span>
+              <h3>MCP</h3>
+              <span class="tag">leia --mcp</span>
+            </div>
+            <p>Mit <code>--mcp</code> stellt leia einen Index über das <a href="https://modelcontextprotocol.io" lang="en">Model Context Protocol</a> einem Coding-Agenten bereit, auf stdin und stdout, nur lesend. Für Claude Code:</p>
+            <pre><code><span class="prompt">$ </span>claude mcp add leia -- /path/to/leia --mcp /path/to/index</code></pre>
+            <ul class="tools" aria-label="MCP-Tools">
+              <li><code>open_index</code></li><li><code>index_info</code></li><li><code>check_index</code></li><li><code>search</code></li><li><code>explain</code></li><li><code>scan_stored</code></li><li><code>stored_fields</code></li><li><code>analyze</code></li><li><code>terms</code></li><li><code>postings</code></li><li><code>get_document</code></li><li><code>get_field_value</code></li><li><code>reconstruct_fields</code></li>
+            </ul>
+            <p><code>--mcp-root</code> beschränkt den Agenten auf Indexe unterhalb bestimmter Ordner. <code>--mcp-pin</code> stellt genau einen Index bereit.</p>
+            <p class="note">Eine eigene Oberfläche geplant? <code>leia --rpc</code> stellt jede Methode der UI als JSON-RPC 2.0 bereit, beschrieben in einem OpenRPC-Dokument. Die GUI nutzt genau das.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Funktionen -->
+    <section id="features" aria-labelledby="h-features">
+      <div class="wrap">
+        <p class="eyebrow">Was leia zeigt</p>
+        <h2 id="h-features">Alles, was in einem Index steckt</h2>
+        <p class="lead">Gleich in der TUI und in der GUI.</p>
+        <div class="grid grid-features">
+          <div class="feature"><h3>Übersicht</h3><p>Commit, Segmente, Anzahl der Dokumente, die Lucene-Versionen, die den Index geschrieben haben, User Data, und wo sich das Schema eines Felds zwischen Segmenten unterscheidet.</p></div>
+          <div class="feature"><h3>Felder</h3><p>Index-Optionen, Norms, Payloads, Term Vectors, DocValues, Points, Vektoren und Posting-Statistiken; auf Wunsch die Anzahl der Terms und die Top-Terms jedes Felds.</p></div>
+          <div class="feature"><h3>Dokumente</h3><p>Einzeln, gelöschte eingeschlossen: Stored Values, DocValues, Vektoren, Term Vectors und ein Viewer für Text, Hex, JSON oder getrennte Werte.</p></div>
+          <div class="feature"><h3>Terms</h3><p>Die Terms eines Felds mit Frequenzen, ihre Postings mit Positions, Offsets und Payloads, der BKD-Baum eines Point-Felds und die HNSW-Graphen eines Vektor-Felds.</p></div>
+          <div class="feature"><h3>Commits</h3><p>Jeder Commit mit Segmenten, Codecs, Formaten, Diagnosen und Dateien; Segmente nach Größe, Hinweise zum Zusammenführen und Speicherplatz.</p></div>
+          <div class="feature"><h3>Suche</h3><p>Classic- oder Standard-Syntax, Term, DocValues, KNN, More-Like-This oder ein Regex über Stored Values; Hervorhebung und Erklärungen, auch warum ein Dokument nicht trifft.</p></div>
+          <div class="feature"><h3>Analyse</h3><p>Ein Standard-, Preset- oder eigener Analyzer, Schritt für Schritt, mit jedem Token-Attribut.</p></div>
+          <div class="feature"><h3>Prüfung</h3><p>Lucenes <code>CheckIndex</code> in drei Stufen, nur lesend, auch ohne Reader.</p></div>
+          <div class="feature"><h3>Export</h3><p>Die Terms eines Felds mit Dokumentfrequenz, oder ein Dokument als JSON.</p></div>
+          <div class="feature"><h3>Kopie</h3><p>Der Index neu geschrieben in einem neueren Lucene, von 2.4 bis 10 in einem Durchgang.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Themes -->
+    <section id="themes" aria-labelledby="h-themes">
+      <div class="wrap">
+        <p class="eyebrow">Aussehen</p>
+        <h2 id="h-themes">Farbschemata der GUI</h2>
+        <p class="lead">Die GUI gibt es in vier Looks, gewählt mit der Palette-Schaltfläche oder <code>--theme</code>. Diese Seite trägt Nord Aurora.</p>
+
+        <div class="theme-tabs">
+          <div class="tabs" role="radiogroup" aria-label="Farbschema der GUI">
+            <input type="radio" name="theme" id="t-aurora" checked>
+            <label for="t-aurora"><span class="swatch" aria-hidden="true"><i style="background:#2e3440"></i><i style="background:#d08770"></i><i style="background:#b48ead"></i></span>Nord Aurora</label>
+            <input type="radio" name="theme" id="t-zdark">
+            <label for="t-zdark"><span class="swatch" aria-hidden="true"><i style="background:#09090b"></i><i style="background:#27272a"></i><i style="background:#fafafa"></i></span>Zink dunkel</label>
+            <input type="radio" name="theme" id="t-zlight">
+            <label for="t-zlight"><span class="swatch" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#e4e4e7"></i><i style="background:#18181b"></i></span>Zink hell</label>
+            <input type="radio" name="theme" id="t-acronym">
+            <label for="t-acronym"><span class="swatch" aria-hidden="true"><i style="background:#00204d"></i><i style="background:#0065e2"></i><i style="background:#92bd11"></i></span>Acronym</label>
+          </div>
+          <div class="panels">
+            <figure class="shot panel p-aurora">
+              <img src="../img/gui-nord-aurora.webp" width="1280" height="800" loading="lazy" alt="Die Übersicht von leia-gui in Nord Aurora: Hintergrund in Polar Night, Text in Snow Storm, Akzente in Aurora-Orange und -Violett">
+              <figcaption><strong>Nord Aurora</strong>: Nords Polar Night und Snow Storm, mit Auroras Orange vorn und Violett an zweiter Stelle</figcaption>
+            </figure>
+            <figure class="shot panel p-zdark">
+              <img src="../img/gui-zinc-dark.webp" width="1280" height="800" loading="lazy" alt="Die Übersicht von leia-gui in Zink dunkel: fast schwarzer Hintergrund, weißer Text">
+              <figcaption><strong>Zink dunkel</strong>: dunkel, flach und ruhig</figcaption>
+            </figure>
+            <figure class="shot panel p-zlight">
+              <img src="../img/gui-zinc-light.webp" width="1280" height="800" loading="lazy" alt="Die Übersicht von leia-gui in Zink hell: weißer Hintergrund, dunkler Text">
+              <figcaption><strong>Zink hell</strong>: das helle Gegenstück zu Zink dunkel</figcaption>
+            </figure>
+            <figure class="shot panel p-acronym">
+              <img src="../img/gui-acronym.webp" width="1280" height="800" loading="lazy" alt="Die Übersicht von leia-gui in Acronym: dunkelblaue Seitenleiste, weißer Inhalt, blaue und limettengrüne Akzente">
+              <figcaption><strong>Acronym</strong>: Dunkelblau, Blau und Limette auf Weiß</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem">
+          <h3>Und im Terminal</h3>
+          <p>Die TUI hat eigene Farbschemata, gewählt mit <code>--theme</code> oder <kbd>T</kbd> auf dem Startbildschirm:</p>
+          <ul class="theme-list">
+            <li><code>dark</code></li><li><code>light</code></li><li><code>mono</code></li><li><code>nord</code></li><li><code>nord-aurora</code></li><li><code>solarized-dark</code></li><li><code>solarized-light</code></li><li><code>acronym</code></li>
+          </ul>
+          <p>Oder ein eigenes: eine kleine <code>.theme</code>-Datei im Konfigurationsordner von leia, mit 256 oder 24-Bit-Farben.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lucene-Versionen -->
+    <section id="lucene" aria-labelledby="h-lucene">
+      <div class="wrap">
+        <p class="eyebrow">Lucene-Versionen</p>
+        <h2 id="h-lucene">Jeder Index seit Lucene 2.1</h2>
+        <p class="lead">leia liest jeden Index über eine <em>Runtime</em>: die offiziellen Jars eines Lucene, in einem eigenen Classloader. Fünf Runtimes decken jeden Index von Lucene 2.1 bis 10 ab. Der neueste Commit eines Index entscheidet, welche ihn öffnet.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Runtime</th><th scope="col">Ordner</th><th scope="col">Liest Indexe von Lucene</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Lucene 3.6.2</th><td><code>lucene3</code></td><td>2.1 – 3.6</td></tr>
+              <tr><th scope="row">Lucene 5.5.5</th><td><code>lucene5</code></td><td>4.x, 5.x</td></tr>
+              <tr><th scope="row">Lucene 7.7.3</th><td><code>lucene7</code></td><td>6.x, 7.x</td></tr>
+              <tr><th scope="row">Lucene 9.12.3</th><td><code>lucene9</code></td><td>8.x, auch wenn 9.x später hineingeschrieben hat</td></tr>
+              <tr><th scope="row">Lucene 10.6.0</th><td><code>lucene10</code></td><td>9.x, 10.x und unbekannte Versionen</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="more">
+          <span class="ladder" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <p><strong>Je neuer das Lucene, desto mehr zeigt leia.</strong> Jede Runtime beherrscht die Grundlagen, spätere bringen Points, DocValues, Vektoren, Hervorhebung und mehr. Was eine Runtime nicht kann, ist ausgegraut.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cap">
+            <thead>
+              <tr><th scope="col">Funktion</th><th scope="col" class="c">3.6.2</th><th scope="col" class="c">5.5.5</th><th scope="col" class="c">7.7.3</th><th scope="col" class="c">9.12.3</th><th scope="col" class="c">10.6.0</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Übersicht, Dokumente, Stored Values und Felder, Term Vectors</th><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+              <tr><th scope="row">Terms, Postings und Positions, Terms exportieren</th><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+              <tr><th scope="row">Commits und Indexprüfung</th><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+              <tr><th scope="row">Classic- und Term-Queries, Erklärungen, Regex über Stored Values</th><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+              <tr><th scope="row">Dokumente nach Query filtern</th><td class="c yes">✓¹</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+              <tr><th scope="row">Prüfstufen</th><td class="c no">–</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+              <tr><th scope="row">DocValues, DocValues-Queries</th><td class="c no">–</td><td class="c yes">✓²</td><td class="c yes">✓²</td><td class="c yes">✓²</td><td class="c yes">✓²</td></tr>
+              <tr><th scope="row">Standard-Query-Parser, More-Like-This</th><td class="c no">–</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+              <tr><th scope="row">Similarity und Sortierung</th><td class="c no">–</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+              <tr><th scope="row">Points</th><td class="c no">–</td><td class="c no">–</td><td class="c yes">✓²</td><td class="c yes">✓²</td><td class="c yes">✓²</td></tr>
+              <tr><th scope="row">KNN-Vektoren, KNN-Suche, HNSW-Graphen</th><td class="c no">–</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">✓²³</td><td class="c yes">✓²</td></tr>
+              <tr><th scope="row">Hervorhebung</th><td class="c no">–</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+              <tr><th scope="row">Prüfung auf mehreren Threads</th><td class="c no">–</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="footnotes">
+          <li>Ein Query-Filter kann gelöschte Dokumente nicht einschließen, ein Muster-Filter schon.</li>
+          <li>Nur wenn ein Feld des Index DocValues, Points oder Vektoren hat.</li>
+          <li>Nur in Segmenten, die Lucene 9.x geschrieben hat: Segmente von Lucene 8.x haben keine Vektoren.</li>
+        </ol>
+        <p class="note">Der Analyse-Tab und Erweiterungs-Jars (eigene Codecs und Analyzer) funktionieren mit der Runtime für Lucene 10, unabhängig vom geöffneten Index. Shards von Elasticsearch 8/9 und OpenSearch 2/3 öffnet <code>--server</code> mit dem Lucene des Servers. Die Runtimes werden einmal heruntergeladen, etwa 32 MB, von Maven Central oder einem Mirror, jedes Jar per SHA-256 geprüft.</p>
+      </div>
+    </section>
+
+    <!-- Sprachen -->
+    <section id="languages" aria-labelledby="h-languages">
+      <div class="wrap">
+        <p class="eyebrow">Sprachen</p>
+        <h2 id="h-languages">Spricht Ihre Sprache</h2>
+        <p class="lead">Dieselben Sprachen im Terminal und in der GUI. <code>--lang de</code> oder <code>LEIA_LANG=de</code> gilt für einen Start; <kbd>N</kbd> auf dem Startbildschirm oder „Darstellung“ in der GUI speichert die Wahl.</p>
+        <div class="langs">
+          <div class="card"><span class="lang-code">en</span><h3>Englisch</h3><p>Die Voreinstellung.</p></div>
+          <div class="card"><span class="lang-code">de</span><h3>Deutsch</h3><p>Jede Ansicht und jede Meldung, in der TUI und in der GUI.</p></div>
+          <div class="card"><span class="lang-code">..</span><h3>Eigene</h3><p><code>leia --write-language es</code> schreibt die englischen Dateien als Vorlage zum Übersetzen. Einzelne Meldungen lassen sich auch überschreiben.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loslegen -->
+    <section id="start" aria-labelledby="h-start">
+      <div class="wrap">
+        <p class="eyebrow">Loslegen</p>
+        <h2 id="h-start">In einer Minute startklar</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Voraussetzungen</h3>
+            <ul>
+              <li><strong>Java 25 oder neuer</strong>, eine beliebige JRE. leia bringt keine mit.</li>
+              <li><strong>Linux oder Windows</strong> auf x86_64.</li>
+              <li>Für die TUI nur ein Terminal, lokal oder per ssh. Für die GUI ein Desktop.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Installation</h3>
+            <ol class="steps">
+              <li><code>leia-&lt;version&gt;.zip</code> aus der <a href="https://github.com/mfuerstenau/leia/releases/latest">neuesten Version</a> irgendwohin entpacken.</li>
+              <li><strong>leia</strong> starten (<code>leia.cmd</code> unter Windows) oder <strong>leia-gui</strong> (<code>leia-gui.exe</code>).</li>
+              <li><kbd>D</kbd> auf dem Startbildschirm drücken (in der GUI <em>Runtimes</em>) und die benötigten Lucene-Runtimes herunterladen.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="https://github.com/mfuerstenau/leia">leia auf GitHub</a> · lizenziert unter der <a href="https://github.com/mfuerstenau/leia/blob/main/LICENSE" lang="en">Apache License 2.0</a></p>
+      <p>leia steht für <span lang="en"><b>L</b>uke <b>E</b>volved <b>I</b>ndex <b>A</b>nalysis</span>. leia ist in keiner Weise mit Disney, Lucasfilm oder dem Star-Wars-Franchise verbunden, von ihnen unterstützt oder ihnen angeschlossen.</p>
+    </div>
+  </footer>
+</body>
+</html>
