@@ -64,6 +64,7 @@
       <nav class="nav" aria-label="Abschnitte">
         <a href="#modes">Zugänge</a>
         <a href="#features">Funktionen</a>
+        <a href="#upgrade">Upgrade</a>
         <a href="#themes">Farbschemata</a>
         <a href="#lucene">Lucene-Versionen</a>
         <a href="#languages">Sprachen</a>
@@ -82,7 +83,7 @@
       <div class="wrap">
         <p class="eyebrow" lang="en">Luke Evolved Index Analysis</p>
         <h1>Der <span class="accent">Lucene-Index-Browser</span>, nur lesend,<br>für Terminal und Desktop</h1>
-        <p class="lead">leia öffnet jeden Lucene-Index von 2.1 bis 10 und zeigt alles darin: Felder, Terms, Dokumente, Commits, Queries und Analyzer. Eine <a href="#luke">Alternative zu Luke</a>, dem Werkzeug, das Lucene mitbringt.</p>
+        <p class="lead">leia öffnet jeden Lucene-Index von 2.1 bis 10 und zeigt alles darin: Felder, Terms, Dokumente, Commits, Queries und Analyzer. Außerdem kann leia <a href="#upgrade">einen alten Index auf ein neueres Lucene upgraden</a>, als Kopie. Eine <a href="#luke">Alternative zu Luke</a>, dem Werkzeug, das Lucene mitbringt.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/mfuerstenau/leia/releases/latest">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>
@@ -256,6 +257,58 @@
       </div>
     </section>
 
+    <!-- Upgrade -->
+    <section id="upgrade" aria-labelledby="h-upgrade">
+      <div class="wrap">
+        <p class="eyebrow">Konvertieren und upgraden</p>
+        <h2 id="h-upgrade">Alte Indexe upgraden, als Kopie</h2>
+        <p class="lead">Lucene liest nur die eigene Hauptversion und die davor, und sein <code>IndexUpgrader</code> geht eine Hauptversion nach der anderen. leia liest jedes Segment mit der Runtime, die es lesen kann, und übergibt es direkt dem <code>IndexWriter</code> des gewählten Lucene. Aus einem Index von Lucene 2.4 wird in einem Durchgang einer von Lucene 10, ohne erneute Analyse.</p>
+        <div class="flow" role="img" aria-label="leia liest einen Index von Lucene 2.4 und schreibt eine neue Kopie in Lucene 10; das Original bleibt unverändert">
+          <div class="flow-step"><span class="flow-kicker">Ihr Index</span><strong>Lucene 2.4 – 9</strong><span>bleibt unverändert</span></div>
+          <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+          <div class="flow-step flow-leia"><span class="flow-kicker">leia</span><strong>liest jedes Segment</strong><span>mit der passenden Runtime</span></div>
+          <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+          <div class="flow-step"><span class="flow-kicker">Neuer Ordner</span><strong>Lucene 5, 7, 9 oder 10</strong><span>einmal geschrieben, am Ende committet</span></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Auf der Kommandozeile</h3>
+            <pre><code><span class="prompt">$ </span>leia --convert /data/products-lucene10 --to lucene10 /data/products</code></pre>
+            <p>Ziele: <code>lucene10</code>, <code>lucene9</code>, <code>lucene7</code>, <code>lucene5</code>. Je Segment eines behalten oder zu einem zusammenführen (<code>--segments keep|one</code>), Norms kopieren oder neu berechnen (<code>--norms copy|recompute</code>).</p>
+            <p><kbd>W</kbd> auf der Übersicht der TUI oder der <em>Konverter</em> der GUI zeigt zuerst den Plan: die Änderungen am Schema, was nicht übernommen wird und was die Kopie verhindern würde.</p>
+          </div>
+          <div class="card">
+            <h3>Was die Kopie enthält</h3>
+            <ul>
+              <li>Postings mit Positions, Offsets und Payloads, Norms, DocValues, Points, KNN-Vektoren, StoredFields und Term Vectors, wie der Index sie hat.</li>
+              <li>Keine gelöschten Dokumente, daher bekommen spätere Dokumente neue Nummern.</li>
+              <li>Norms eines Index von vor Lucene 7 werden aus der Länge jedes Felds neu berechnet; KNN-Graphen werden neu aufgebaut.</li>
+            </ul>
+            <p>Der Ordner muss neu oder leer sein und außerhalb des Index liegen. Eine fehlgeschlagene oder abgebrochene Kopie hinterlässt nichts. Das Original wird nie beschrieben.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Werkzeuge -->
+    <section id="tools" aria-labelledby="h-tools">
+      <div class="wrap">
+        <p class="eyebrow">Genauer hinsehen</p>
+        <h2 id="h-tools">Herausfinden, warum</h2>
+        <p class="lead">Werkzeuge für den Fall, dass eine Suche nicht liefert, was sie soll, oder ein Feld nicht enthält, was Sie erwarten.</p>
+        <div class="grid grid-features">
+          <div class="feature"><h3>Warum trifft es nicht?</h3><p>Für ein Dokument, das eine Query verfehlt, die wahrscheinlichen Ursachen: aus den Terms der Query, den Feldern des Index, den Dokumenten jedes Terms und den Terms des Dokuments.</p></div>
+          <div class="feature"><h3>Erklärungen vergleichen</h3><p>Warum ein Dokument vor einem anderen liegt: zwei Erklärungen nebeneinander, jeder Score, die Differenz und eine Zeile je Klausel der obersten Ebene der Query.</p></div>
+          <div class="feature"><h3>Nächste Nachbarn</h3><p>Die Dokumente, deren Vektoren dem eines Dokuments oder einem eingegebenen Vektor am nächsten sind, approximativ oder exakt, mit k und Filter. Ein Recall-Check vergleicht approximative KNN-Suche mit exakter und listet die verfehlten Dokumente.</p></div>
+          <div class="feature"><h3>HNSW-Graphen</h3><p>Der Graph eines Vektor-Felds je Segment und Ebene: die Nachbarn eines Knotens mit ihren Scores und ein Weg von Knoten zu Knoten.</p></div>
+          <div class="feature"><h3>Werte-Viewer</h3><p>Jeder Stored Value vollständig, wie lang auch immer, als Text, Hex, JSON oder getrennte Werte. Er geht durch die Dokumente auf seinem Feld, nach dem letzten Wert zum nächsten Dokument.</p></div>
+          <div class="feature"><h3>Export</h3><p>Die Terms eines Felds mit Dokumentfrequenz in eine Datei, oder ein Dokument als JSON mit jedem Stored Value vollständig, seinen Term Vectors und auf Wunsch den Terms und Points, mit denen es indexiert wurde, in eine Datei oder die Zwischenablage.</p></div>
+          <div class="feature"><h3>Felder rekonstruieren</h3><p>Die Terms und Points, mit denen ein Dokument indexiert wurde, auch in Feldern, die nicht stored sind.</p></div>
+          <div class="feature"><h3>Analyse, Schritt für Schritt</h3><p>Was jeder Tokenizer und Filter aus einem Text macht, mit jedem Token-Attribut, und in wie vielen Dokumenten des Felds jeder Term vorkommt.</p></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Themes -->
     <section id="themes" aria-labelledby="h-themes">
       <div class="wrap">
@@ -424,6 +477,14 @@
           <details>
             <summary>Welche Lucene-Versionen werden unterstützt?</summary>
             <p>Indexe von Lucene 2.1 bis Lucene 10, über fünf Runtimes (Lucene 3.6.2, 5.5.5, 7.7.3, 9.12.3 und 10.6.0). Neuere Runtimes bieten mehr Funktionen; siehe <a href="#lucene">Lucene-Versionen</a>.</p>
+          </details>
+          <details>
+            <summary>Kann leia einen alten Lucene-Index upgraden?</summary>
+            <p>Ja, als Kopie. <code>leia --convert &lt;neuer Ordner&gt; --to lucene10 &lt;Index&gt;</code> schreibt einen Index ab Lucene 2.4 neu in Lucene 5, 7, 9 oder 10, in einem Durchgang und ohne erneute Analyse. Lucenes eigener <code>IndexUpgrader</code> geht eine Hauptversion nach der anderen. Der Index selbst wird nie beschrieben; siehe <a href="#upgrade">Alte Indexe upgraden</a>.</p>
+          </details>
+          <details>
+            <summary>Warum trifft mein Dokument die Query nicht?</summary>
+            <p>Das Dokument in der Suche erklären lassen: leia zeigt, wie es bewertet wird, oder, wenn es nicht trifft, die wahrscheinlichen Ursachen, aus den Terms der Query, den Feldern des Index, den Dokumenten jedes Terms und den Terms des Dokuments. Zwei Erklärungen lassen sich auch nebeneinander vergleichen.</p>
           </details>
           <details>
             <summary>Ist leia kostenlos?</summary>

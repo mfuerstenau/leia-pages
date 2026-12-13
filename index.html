@@ -80,6 +80,7 @@
       <nav class="nav" aria-label="Sections">
         <a href="#modes">Ways to use it</a>
         <a href="#features">Features</a>
+        <a href="#upgrade">Upgrade</a>
         <a href="#themes">Themes</a>
         <a href="#lucene">Lucene versions</a>
         <a href="#languages">Languages</a>
@@ -98,7 +99,7 @@
       <div class="wrap">
         <p class="eyebrow">Luke Evolved Index Analysis</p>
         <h1>The read-only <span class="accent">Lucene index browser</span><br>for the terminal and the desktop</h1>
-        <p class="lead">leia opens any Lucene index from 2.1 to 10 and shows you everything in it: fields, terms, documents, commits, searches and analyzers. It is an <a href="#luke">alternative to Luke</a>, the tool that ships with Lucene.</p>
+        <p class="lead">leia opens any Lucene index from 2.1 to 10 and shows you everything in it: fields, terms, documents, commits, searches and analyzers. It can also <a href="#upgrade">upgrade an old index to a newer Lucene</a>, as a copy. It is an <a href="#luke">alternative to Luke</a>, the tool that ships with Lucene.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/mfuerstenau/leia/releases/latest">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>
@@ -272,6 +273,58 @@
       </div>
     </section>
 
+    <!-- Upgrade -->
+    <section id="upgrade" aria-labelledby="h-upgrade">
+      <div class="wrap">
+        <p class="eyebrow">Convert and upgrade</p>
+        <h2 id="h-upgrade">Upgrade old indexes, as a copy</h2>
+        <p class="lead">Lucene reads only its own major version and the one before, and its <code>IndexUpgrader</code> goes one major at a time. leia reads each segment with the runtime that can read it and hands it straight to the <code>IndexWriter</code> of the Lucene you choose. An index of Lucene 2.4 becomes one of Lucene 10 in one pass, without analyzing anything again.</p>
+        <div class="flow" role="img" aria-label="A Lucene 2.4 index is read by leia and written as a new Lucene 10 copy; the original stays untouched">
+          <div class="flow-step"><span class="flow-kicker">Your index</span><strong>Lucene 2.4 – 9</strong><span>left untouched</span></div>
+          <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+          <div class="flow-step flow-leia"><span class="flow-kicker">leia</span><strong>reads every segment</strong><span>with the runtime that reads it</span></div>
+          <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+          <div class="flow-step"><span class="flow-kicker">New folder</span><strong>Lucene 5, 7, 9 or 10</strong><span>written once, committed at the end</span></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>On the command line</h3>
+            <pre><code><span class="prompt">$ </span>leia --convert /data/products-lucene10 --to lucene10 /data/products</code></pre>
+            <p>Targets: <code>lucene10</code>, <code>lucene9</code>, <code>lucene7</code>, <code>lucene5</code>. Keep a segment for each one or merge into one (<code>--segments keep|one</code>), and copy the norms or compute them anew (<code>--norms copy|recompute</code>).</p>
+            <p><kbd>W</kbd> on the TUI's overview, or the GUI's <em>Converter</em>, shows the plan first: the schema's changes, what isn't carried over, and what would stop it.</p>
+          </div>
+          <div class="card">
+            <h3>What the copy holds</h3>
+            <ul>
+              <li>Postings with positions, offsets and payloads, norms, doc values, points, KNN vectors, stored fields and term vectors, as the index has them.</li>
+              <li>Not the deleted documents, so later documents get new numbers.</li>
+              <li>Norms of an index created before Lucene 7 are computed anew from each field's length; KNN graphs are built anew.</li>
+            </ul>
+            <p>The folder must be new or empty and outside the index. A copy that fails or is stopped leaves nothing behind. The original is never written to.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Debugging tools -->
+    <section id="tools" aria-labelledby="h-tools">
+      <div class="wrap">
+        <p class="eyebrow">Deep dives</p>
+        <h2 id="h-tools">Find out why</h2>
+        <p class="lead">Tools for when a search doesn't return what it should, or a field doesn't hold what you expect.</p>
+        <div class="grid grid-features">
+          <div class="feature"><h3>Why doesn't it match?</h3><p>For a document that a query misses, the likely causes: from the query's terms, the index's fields, the documents of each term and the document's own terms.</p></div>
+          <div class="feature"><h3>Explanations compared</h3><p>Why one document outranks another: two explanations side by side, each score, the difference, and a row for each top-level clause of the query.</p></div>
+          <div class="feature"><h3>Nearest neighbours</h3><p>The documents whose vectors are nearest to a document's or to a vector you type, approximate or exact, with k and a filter. A recall check compares approximate KNN with exact search and lists the documents it missed.</p></div>
+          <div class="feature"><h3>HNSW graphs</h3><p>A vector field's graph per segment and level: a node's neighbours with their scores, and a walk from node to node.</p></div>
+          <div class="feature"><h3>Value viewer</h3><p>Any stored value whole, however long, as text, hex, JSON or delimited values. It steps through the documents on its field, past the last value to the next document.</p></div>
+          <div class="feature"><h3>Export</h3><p>A field's terms with their document frequencies to a file, or a document as JSON with every stored value whole, its term vectors and, on request, the terms and points it was indexed with, to a file or the clipboard.</p></div>
+          <div class="feature"><h3>Reconstruct fields</h3><p>The terms and points a document was indexed with, also in fields that aren't stored.</p></div>
+          <div class="feature"><h3>Analysis, step by step</h3><p>What each tokenizer and filter makes of a text, with every token attribute, and in how many documents of the field each term is.</p></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Themes -->
     <section id="themes" aria-labelledby="h-themes">
       <div class="wrap">
@@ -440,6 +493,14 @@
           <details>
             <summary>Which Lucene versions does it support?</summary>
             <p>Indexes written by Lucene 2.1 up to Lucene 10, through five runtimes (Lucene 3.6.2, 5.5.5, 7.7.3, 9.12.3 and 10.6.0). Newer runtimes offer more features; see <a href="#lucene">Lucene versions</a>.</p>
+          </details>
+          <details>
+            <summary>Can leia upgrade an old Lucene index?</summary>
+            <p>Yes, as a copy. <code>leia --convert &lt;new folder&gt; --to lucene10 &lt;index&gt;</code> writes an index of Lucene 2.4 or later anew in Lucene 5, 7, 9 or 10, in one pass and without analyzing anything again. Lucene's own <code>IndexUpgrader</code> goes one major version at a time. The original index is never written to; see <a href="#upgrade">Upgrade old indexes</a>.</p>
+          </details>
+          <details>
+            <summary>Why doesn't my document match the query?</summary>
+            <p>Explain the document on the search screen: leia shows how it scores, or, if it doesn't match, the likely causes, from the query's terms, the index's fields, the documents of each term and the document's own terms. Two explanations can also be compared side by side.</p>
           </details>
           <details>
             <summary>Is leia free?</summary>
