@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>leia — read-only Lucene index inspector</title>
-  <meta name="description" content="leia is a read-only Lucene index inspector for the terminal and the desktop: a TUI, a GUI, a command line and an MCP server, for indexes of Lucene 2.1 to 10.">
+  <title>leia — Lucene index browser, an alternative to Luke</title>
+  <meta name="description" content="Free, read-only Lucene index browser and Luke alternative. Browse Lucene 2.1–10 indexes, also from Solr, Elasticsearch and OpenSearch, in a TUI, GUI, CLI or via MCP.">
   <meta name="theme-color" content="#2e3440">
   <link rel="canonical" href="https://mfuerstenau.github.io/leia-pages/">
   <link rel="alternate" hreflang="en" href="https://mfuerstenau.github.io/leia-pages/">
@@ -25,6 +25,48 @@
         if (code === "en") return;
       }
     })();
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="leia">
+  <meta property="og:title" content="leia — Lucene index browser, an alternative to Luke">
+  <meta property="og:description" content="Free, read-only Lucene index browser and Luke alternative. Browse Lucene 2.1–10 indexes, also from Solr, Elasticsearch and OpenSearch, in a TUI, GUI, CLI or via MCP.">
+  <meta property="og:url" content="https://mfuerstenau.github.io/leia-pages/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:image" content="https://mfuerstenau.github.io/leia-pages/img/og-nord-aurora.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="leia-gui showing the overview of a Lucene index in the Nord Aurora theme">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "leia",
+  "alternateName": "Luke Evolved Index Analysis",
+  "description": "Free, read-only Lucene index browser and Luke alternative. Browse Lucene 2.1–10 indexes, also from Solr, Elasticsearch and OpenSearch, in a TUI, GUI, CLI or via MCP.",
+  "url": "https://mfuerstenau.github.io/leia-pages/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, Windows",
+  "softwareVersion": "1.2.0",
+  "softwareRequirements": "Java 25",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "downloadUrl": "https://github.com/mfuerstenau/leia/releases/latest",
+  "codeRepository": "https://github.com/mfuerstenau/leia",
+  "screenshot": "https://mfuerstenau.github.io/leia-pages/img/og-nord-aurora.png",
+  "image": "https://mfuerstenau.github.io/leia-pages/img/og-nord-aurora.png",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "mfuerstenau",
+    "url": "https://github.com/mfuerstenau"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  }
+}
   </script>
   <link rel="stylesheet" href="style.css">
   <script src="lang.js" defer></script>
@@ -55,8 +97,8 @@
     <section class="hero" id="top">
       <div class="wrap">
         <p class="eyebrow">Luke Evolved Index Analysis</p>
-        <h1>The read-only <span class="accent">Lucene index inspector</span><br>for the terminal and the desktop</h1>
-        <p class="lead">leia opens any Lucene index from 2.1 to 10 and shows you everything in it: fields, terms, documents, commits, searches and analyzers. It is an alternative to Luke, the tool that ships with Lucene.</p>
+        <h1>The read-only <span class="accent">Lucene index browser</span><br>for the terminal and the desktop</h1>
+        <p class="lead">leia opens any Lucene index from 2.1 to 10 and shows you everything in it: fields, terms, documents, commits, searches and analyzers. It is an <a href="#luke">alternative to Luke</a>, the tool that ships with Lucene.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/mfuerstenau/leia/releases/latest">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>
@@ -106,6 +148,37 @@
           <div class="card">
             <h3>English and German</h3>
             <p>In the terminal and in the GUI, or in a language of your own.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luke alternative -->
+    <section id="luke" aria-labelledby="h-luke">
+      <div class="wrap">
+        <p class="eyebrow">Luke alternative</p>
+        <h2 id="h-luke">An alternative to Luke</h2>
+        <p class="lead">Luke, the index browser that ships with Lucene, reads what its own Lucene can read: indexes of its major version and the one before. leia is a Lucene index browser for all of them, and for places Luke doesn't go.</p>
+        <div class="grid grid-5">
+          <div class="card">
+            <h3>One tool for every version</h3>
+            <p>Indexes from Lucene 2.1 to 10, each read by the official jars of a Lucene that can read it. No more hunting for the Luke that matches an old index.</p>
+          </div>
+          <div class="card">
+            <h3>In the terminal</h3>
+            <p>Besides the GUI, a full TUI that runs over ssh on the server that holds the index. No desktop and no copying the index around.</p>
+          </div>
+          <div class="card">
+            <h3>Upgrade in one pass</h3>
+            <p>Lucene's <code>IndexUpgrader</code> goes one major at a time. leia writes a copy in a newer Lucene in one pass, from 2.4 up to 10.</p>
+          </div>
+          <div class="card">
+            <h3>Read-only by design</h3>
+            <p>No <code>IndexWriter</code>, no write lock, no changed file, so it is safe to browse a live index.</p>
+          </div>
+          <div class="card">
+            <h3>For coding agents</h3>
+            <p>An MCP server, so an agent such as Claude Code can search and inspect an index itself.</p>
           </div>
         </div>
       </div>
@@ -342,6 +415,36 @@
               <li>Press <kbd>D</kbd> on the start screen (in the GUI, <em>Runtimes</em>) to download the Lucene runtimes you need.</li>
             </ol>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="h-faq">
+      <div class="wrap">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="h-faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>What is a Lucene index browser?</summary>
+            <p>A tool that opens a Lucene index, the files Lucene writes to disk, and shows what is in it: fields, terms, documents, segments and commits, without the application that wrote it. Luke is the best-known one. leia is another, read-only, for Lucene 2.1 to 10.</p>
+          </details>
+          <details>
+            <summary>Can I browse the database of Solr, Elasticsearch or OpenSearch?</summary>
+            <p>Yes. Solr, Elasticsearch and OpenSearch keep their data in Lucene indexes. leia opens a Solr core's index directory directly, for example <code>leia /var/lib/solr/products/data/index</code>. Elasticsearch 8/9 and OpenSearch 2/3 shards use codecs of their own, so leia reads them with the server's Lucene: <code>leia --server /usr/share/elasticsearch &lt;shard&gt;/index</code>. Stop the node or copy the shard first, so it doesn't change while leia reads it.</p>
+          </details>
+          <details>
+            <summary>Does leia change my index?</summary>
+            <p>No. leia never opens an <code>IndexWriter</code>, never takes the write lock and never changes a file in the index directory. The one thing it writes is a copy in a newer Lucene, and only into a new folder of its own.</p>
+          </details>
+          <details>
+            <summary>Which Lucene versions does it support?</summary>
+            <p>Indexes written by Lucene 2.1 up to Lucene 10, through five runtimes (Lucene 3.6.2, 5.5.5, 7.7.3, 9.12.3 and 10.6.0). Newer runtimes offer more features; see <a href="#lucene">Lucene versions</a>.</p>
+          </details>
+          <details>
+            <summary>Is leia free?</summary>
+            <p>Yes. leia is open source under the Apache License 2.0. It needs Java 25 and runs on Linux and Windows.</p>
+          </details>
         </div>
       </div>
     </section>
