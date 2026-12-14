@@ -32,7 +32,7 @@
   "url": "https://mfuerstenau.github.io/leia-pages/de/",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Linux, Windows",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.2.1",
   "softwareRequirements": "Java 25",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "downloadUrl": "https://github.com/mfuerstenau/leia/releases/latest",
@@ -246,13 +246,13 @@
           <div class="feature"><h3>Übersicht</h3><p>Commit, Segmente, Anzahl der Dokumente, die Lucene-Versionen, die den Index geschrieben haben, User Data, und wo sich das Schema eines Felds zwischen Segmenten unterscheidet.</p></div>
           <div class="feature"><h3>Felder</h3><p>Index-Optionen, Norms, Payloads, Term Vectors, DocValues, Points, Vektoren und Posting-Statistiken; auf Wunsch die Anzahl der Terms und die Top-Terms jedes Felds.</p></div>
           <div class="feature"><h3>Dokumente</h3><p>Einzeln, gelöschte eingeschlossen: Stored Values, DocValues, Vektoren, Term Vectors und ein Viewer für Text, Hex, JSON oder getrennte Werte.</p></div>
-          <div class="feature"><h3>Terms</h3><p>Die Terms eines Felds mit Frequenzen, ihre Postings mit Positions, Offsets und Payloads, der BKD-Baum eines Point-Felds und die HNSW-Graphen eines Vektor-Felds.</p></div>
+          <div class="feature"><h3>Terms</h3><p>Die Terms eines Felds mit Frequenzen, ihre Postings mit Positions, Offsets und Payloads, der BKD-Baum eines Point-Felds, die HNSW-Graphen eines Vektor-Felds und seine DocValues.</p></div>
           <div class="feature"><h3>Commits</h3><p>Jeder Commit mit Segmenten, Codecs, Formaten, Diagnosen und Dateien; Segmente nach Größe, Hinweise zum Zusammenführen und Speicherplatz.</p></div>
           <div class="feature"><h3>Suche</h3><p>Classic- oder Standard-Syntax, Term, DocValues, KNN, More-Like-This oder ein Regex über Stored Values; Hervorhebung und Erklärungen, auch warum ein Dokument nicht trifft.</p></div>
           <div class="feature"><h3>Analyse</h3><p>Ein Standard-, Preset- oder eigener Analyzer, Schritt für Schritt, mit jedem Token-Attribut.</p></div>
           <div class="feature"><h3>Prüfung</h3><p>Lucenes <code>CheckIndex</code> in drei Stufen, nur lesend, auch ohne Reader.</p></div>
           <div class="feature"><h3>Export</h3><p>Die Terms eines Felds mit Dokumentfrequenz, oder ein Dokument als JSON.</p></div>
-          <div class="feature"><h3>Kopie</h3><p>Der Index neu geschrieben in einem neueren Lucene, von 2.4 bis 10 in einem Durchgang.</p></div>
+          <div class="feature"><h3>Kopie</h3><p>Der Index neu geschrieben in einem neueren Lucene, von 2.4 bis 10 in einem Durchgang, mit DocValues aus Terms, wo nötig.</p></div>
         </div>
       </div>
     </section>
@@ -274,7 +274,7 @@
           <div class="card">
             <h3>Auf der Kommandozeile</h3>
             <pre><code><span class="prompt">$ </span>leia --convert /data/products-lucene10 --to lucene10 /data/products</code></pre>
-            <p>Ziele: <code>lucene10</code>, <code>lucene9</code>, <code>lucene7</code>, <code>lucene5</code>. Je Segment eines behalten oder zu einem zusammenführen (<code>--segments keep|one</code>), Norms kopieren oder neu berechnen (<code>--norms copy|recompute</code>).</p>
+            <p>Ziele: <code>lucene10</code>, <code>lucene9</code>, <code>lucene7</code>, <code>lucene5</code>. Je Segment eines behalten oder zu einem zusammenführen (<code>--segments keep|one</code>), Norms kopieren oder neu berechnen (<code>--norms copy|recompute</code>), DocValues aus den Terms eines Felds ableiten (<code>--doc-values id:sorted</code>).</p>
             <p><kbd>W</kbd> auf der Übersicht der TUI oder der <em>Konverter</em> der GUI zeigt zuerst den Plan: die Änderungen am Schema, was nicht übernommen wird und was die Kopie verhindern würde.</p>
           </div>
           <div class="card">
@@ -283,6 +283,7 @@
               <li>Postings mit Positions, Offsets und Payloads, Norms, DocValues, Points, KNN-Vektoren, StoredFields und Term Vectors, wie der Index sie hat.</li>
               <li>Keine gelöschten Dokumente, daher bekommen spätere Dokumente neue Nummern.</li>
               <li>Norms eines Index von vor Lucene 7 werden aus der Länge jedes Felds neu berechnet; KNN-Graphen werden neu aufgebaut.</li>
+              <li>Auf Wunsch DocValues aus den Terms eines Felds, damit eine Sortierung darauf ab Lucene 7 weiter funktioniert, als <code>sorted</code>, <code>int</code>, <code>long</code>, <code>float</code> oder <code>double</code>.</li>
             </ul>
             <p>Der Ordner muss neu oder leer sein und außerhalb des Index liegen. Eine fehlgeschlagene oder abgebrochene Kopie hinterlässt nichts. Das Original wird nie beschrieben.</p>
           </div>
@@ -301,6 +302,7 @@
           <div class="feature"><h3>Erklärungen vergleichen</h3><p>Warum ein Dokument vor einem anderen liegt: zwei Erklärungen nebeneinander, jeder Score, die Differenz und eine Zeile je Klausel der obersten Ebene der Query.</p></div>
           <div class="feature"><h3>Nächste Nachbarn</h3><p>Die Dokumente, deren Vektoren dem eines Dokuments oder einem eingegebenen Vektor am nächsten sind, approximativ oder exakt, mit k und Filter. Ein Recall-Check vergleicht approximative KNN-Suche mit exakter und listet die verfehlten Dokumente.</p></div>
           <div class="feature"><h3>HNSW-Graphen</h3><p>Der Graph eines Vektor-Felds je Segment und Ebene: die Nachbarn eines Knotens mit ihren Scores und ein Weg von Knoten zu Knoten.</p></div>
+          <div class="feature"><h3>DocValues gegen Terms</h3><p>Die DocValues eines Felds als Ganzes: die Werte eines sortierten Felds seitenweise, ihre Anzahl und ein Vergleich mit den Terms des Felds, der zeigt, wo ein Sortierschlüssel vom Indexierten abweicht.</p></div>
           <div class="feature"><h3>Werte-Viewer</h3><p>Jeder Stored Value vollständig, wie lang auch immer, als Text, Hex, JSON oder getrennte Werte. Er geht durch die Dokumente auf seinem Feld, nach dem letzten Wert zum nächsten Dokument.</p></div>
           <div class="feature"><h3>Export</h3><p>Die Terms eines Felds mit Dokumentfrequenz in eine Datei, oder ein Dokument als JSON mit jedem Stored Value vollständig, seinen Term Vectors und auf Wunsch den Terms und Points, mit denen es indexiert wurde, in eine Datei oder die Zwischenablage.</p></div>
           <div class="feature"><h3>Felder rekonstruieren</h3><p>Die Terms und Points, mit denen ein Dokument indexiert wurde, auch in Feldern, die nicht stored sind.</p></div>

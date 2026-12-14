@@ -48,7 +48,7 @@
   "url": "https://mfuerstenau.github.io/leia-pages/",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Linux, Windows",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.2.1",
   "softwareRequirements": "Java 25",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "downloadUrl": "https://github.com/mfuerstenau/leia/releases/latest",
@@ -262,13 +262,13 @@
           <div class="feature"><h3>Overview</h3><p>Commit, segments, document counts, the Lucene versions that wrote the index, user data, and where a field's schema differs across segments.</p></div>
           <div class="feature"><h3>Fields</h3><p>Index options, norms, payloads, term vectors, doc values, points, vectors and postings statistics; each field's term count and top terms on request.</p></div>
           <div class="feature"><h3>Documents</h3><p>One at a time, deleted ones included: stored values, doc values, vectors, term vectors, and a viewer for text, hex, JSON or delimited values.</p></div>
-          <div class="feature"><h3>Terms</h3><p>A field's terms with frequencies, their postings with positions, offsets and payloads, a point field's BKD tree and a vector field's HNSW graphs.</p></div>
+          <div class="feature"><h3>Terms</h3><p>A field's terms with frequencies, their postings with positions, offsets and payloads, a point field's BKD tree, a vector field's HNSW graphs, and its doc values.</p></div>
           <div class="feature"><h3>Commits</h3><p>Every commit with its segments, codecs, formats, diagnostics and files; segments by size, merge hints and disk usage.</p></div>
           <div class="feature"><h3>Search</h3><p>Classic or standard syntax, term, doc values, KNN, More-Like-This or a regex over stored values; highlighting, and explanations, also of why a document doesn't match.</p></div>
           <div class="feature"><h3>Analysis</h3><p>A standard, preset or custom analyzer, step by step, with every token attribute.</p></div>
           <div class="feature"><h3>Check</h3><p>Lucene's <code>CheckIndex</code> at three levels, read-only, even without a reader.</p></div>
           <div class="feature"><h3>Export</h3><p>A field's terms with their document frequencies, or a document as JSON.</p></div>
-          <div class="feature"><h3>Copy</h3><p>The index written anew in a newer Lucene, from 2.4 to 10 in one pass.</p></div>
+          <div class="feature"><h3>Copy</h3><p>The index written anew in a newer Lucene, from 2.4 to 10 in one pass, with doc values derived from terms where it needs them.</p></div>
         </div>
       </div>
     </section>
@@ -290,7 +290,7 @@
           <div class="card">
             <h3>On the command line</h3>
             <pre><code><span class="prompt">$ </span>leia --convert /data/products-lucene10 --to lucene10 /data/products</code></pre>
-            <p>Targets: <code>lucene10</code>, <code>lucene9</code>, <code>lucene7</code>, <code>lucene5</code>. Keep a segment for each one or merge into one (<code>--segments keep|one</code>), and copy the norms or compute them anew (<code>--norms copy|recompute</code>).</p>
+            <p>Targets: <code>lucene10</code>, <code>lucene9</code>, <code>lucene7</code>, <code>lucene5</code>. Keep a segment for each one or merge into one (<code>--segments keep|one</code>), copy the norms or compute them anew (<code>--norms copy|recompute</code>), and derive doc values from a field's terms (<code>--doc-values id:sorted</code>).</p>
             <p><kbd>W</kbd> on the TUI's overview, or the GUI's <em>Converter</em>, shows the plan first: the schema's changes, what isn't carried over, and what would stop it.</p>
           </div>
           <div class="card">
@@ -299,6 +299,7 @@
               <li>Postings with positions, offsets and payloads, norms, doc values, points, KNN vectors, stored fields and term vectors, as the index has them.</li>
               <li>Not the deleted documents, so later documents get new numbers.</li>
               <li>Norms of an index created before Lucene 7 are computed anew from each field's length; KNN graphs are built anew.</li>
+              <li>Doc values derived from a field's terms on request, so that a sort on it still works from Lucene 7 on, as <code>sorted</code>, <code>int</code>, <code>long</code>, <code>float</code> or <code>double</code>.</li>
             </ul>
             <p>The folder must be new or empty and outside the index. A copy that fails or is stopped leaves nothing behind. The original is never written to.</p>
           </div>
@@ -317,6 +318,7 @@
           <div class="feature"><h3>Explanations compared</h3><p>Why one document outranks another: two explanations side by side, each score, the difference, and a row for each top-level clause of the query.</p></div>
           <div class="feature"><h3>Nearest neighbours</h3><p>The documents whose vectors are nearest to a document's or to a vector you type, approximate or exact, with k and a filter. A recall check compares approximate KNN with exact search and lists the documents it missed.</p></div>
           <div class="feature"><h3>HNSW graphs</h3><p>A vector field's graph per segment and level: a node's neighbours with their scores, and a walk from node to node.</p></div>
+          <div class="feature"><h3>Doc values against terms</h3><p>A field's doc values as a whole: a sorted field's values page by page, their count, and a comparison with the field's terms that shows where a sort key differs from what was indexed.</p></div>
           <div class="feature"><h3>Value viewer</h3><p>Any stored value whole, however long, as text, hex, JSON or delimited values. It steps through the documents on its field, past the last value to the next document.</p></div>
           <div class="feature"><h3>Export</h3><p>A field's terms with their document frequencies to a file, or a document as JSON with every stored value whole, its term vectors and, on request, the terms and points it was indexed with, to a file or the clipboard.</p></div>
           <div class="feature"><h3>Reconstruct fields</h3><p>The terms and points a document was indexed with, also in fields that aren't stored.</p></div>
